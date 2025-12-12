@@ -1,4 +1,3 @@
-// src/components/sections/Industries/index.tsx
 "use client";
 
 import React, { useState } from "react";
@@ -7,63 +6,86 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, ArrowRight } from "react-feather";
 
 // --- Data Configuration ---
-// Replace image paths with your actual assets
 const industries = [
   {
-    id: "travel",
-    name: "Travel",
-    desc: "Create travel management systems and booking platforms across different segments.",
-    color: "#a3e040", // The lime green from the screenshot
-    brandName: "HOSTY",
-    images: ["/images/travel-device-1.png", "/images/travel-device-2.png"],
+    id: "automotive",
+    name: "Automotive",
+    projectTitle: "Exclusive Car Finance",
+    desc: "We engineered a high-speed platform for Exclusive Car Finance, featuring a custom Next.js architecture and an advanced rate calculator that increased lead capture by 40%.",
+    color: "#a3e040", // Lime Green
+    buttonColor: "#1a2ec0", // Deep Blue
+    brandName: "DRIVE",
+    images: ["/images/auto-finance.png"],
   },
   {
-    id: "retail",
-    name: "Retail",
-    desc: "Create inventory and order management systems and omnichannel commerce platforms across retail segments.",
-    color: "#ffbb00",
-    brandName: "SHOPPY",
-    images: ["/images/retail-device.png"],
-  },
-  {
-    id: "legal",
-    name: "Legal",
-    desc: "Digitalize legal workflows and document management for law firms and corporate departments.",
-    color: "#9b51e0",
-    brandName: "LEX",
-    images: ["/images/legal-device.png"],
-  },
-  {
-    id: "logistics",
-    name: "Logistics",
-    desc: "Develop logistics, tracking, and transportation management solutions.",
-    color: "#2f80ed",
-    brandName: "TRACK",
-    images: ["/images/logistics-device.png"],
-  },
-  {
-    id: "finance",
-    name: "Finance",
-    desc: "Build fintech platforms, investment tools, and financial automation systems.",
-    color: "#eb5757",
-    brandName: "COIN",
-    images: ["/images/finance-device.png"],
+    id: "saas",
+    name: "SaaS",
+    projectTitle: "Intuit Interactive",
+    desc: "For Intuit, we performed a system-wide upgrade and feature enhancement. The new cloud architecture supports high-resolution media processing with AI integration.",
+    color: "#2ed573", 
+    buttonColor: "#2f3542",
+    brandName: "ALBUM",
+    images: ["/images/saas-album.png"],
   },
   {
     id: "healthcare",
     name: "Healthcare",
-    desc: "Build secure healthcare and telemedicine systems for providers and patients.",
-    color: "#00c2cb",
-    brandName: "MEDIC",
-    images: ["/images/health-device.png"],
+    projectTitle: "Texas Autism Project",
+    desc: "A full WordPress redesign focused on WCAG 2.1 accessibility. We created a calming, easy-to-navigate user interface specifically designed for families seeking care.",
+    color: "#00c2cb", 
+    buttonColor: "#008a91",
+    brandName: "CARE",
+    images: ["/images/autism-health.png"],
   },
   {
-    id: "construction",
-    name: "Construction",
-    desc: "Software solutions for project management, blueprints, and resource tracking.",
-    color: "#f2994a",
-    brandName: "BUILD",
-    images: ["/images/construction-device.png"],
+    id: "fintech",
+    name: "FinTech",
+    projectTitle: "Choice Alliance",
+    desc: "We rebuilt the Choice Alliance platform with bank-grade security protocols. The result is a high-performance investment portal with optimized core web vitals.",
+    color: "#eb5757", 
+    buttonColor: "#b33939",
+    brandName: "SECURE",
+    images: ["/images/finance-shield.png"],
+  },
+  {
+    id: "ecommerce",
+    name: "E-Commerce",
+    projectTitle: "Velour Fashion",
+    desc: "A headless Shopify solution built with Hydrogen. This lightning-fast storefront offers a seamless checkout experience that boosted conversion rates significantly.",
+    color: "#ffbb00", 
+    buttonColor: "#e67e22",
+    brandName: "STYLE",
+    images: ["/images/fashion-shop.png"],
+  },
+  {
+    id: "realestate",
+    name: "Real Estate",
+    projectTitle: "Urban Key",
+    desc: "We developed an interactive map-based search tool with real-time MLS synchronization, allowing users to find properties faster and more accurately.",
+    color: "#9b51e0", 
+    buttonColor: "#8e44ad",
+    brandName: "ESTATE",
+    images: ["/images/real-estate.png"],
+  },
+  {
+    id: "logistics",
+    name: "Logistics",
+    projectTitle: "FleetTrack Pro",
+    desc: "An AI-driven route optimization dashboard. This SaaS platform helps logistics companies reduce fuel costs and improve delivery times through smart tracking.",
+    color: "#2f80ed", 
+    buttonColor: "#1e3799",
+    brandName: "MOVE",
+    images: ["/images/logistics-fleet.png"],
+  },
+  {
+    id: "edtech",
+    name: "EdTech",
+    projectTitle: "BrightMind",
+    desc: "An interactive Learning Management System (LMS) featuring video streaming integration and gamified progress tracking to keep students engaged.",
+    color: "#f2994a", 
+    buttonColor: "#d35400",
+    brandName: "LEARN",
+    images: ["/images/edtech-lms.png"],
   },
 ];
 
@@ -77,53 +99,36 @@ export default function Industries() {
   return (
     <SectionWrapper>
       <MainContainer>
-        {/* Global Heading */}
-        <SectionHeader>
+        {/* --- 1. GLOBAL HEADER --- */}
+        <HeaderSection>
           <MainHeading>Industries we serve</MainHeading>
           <SubHeading>
-            COAX Software applies industry-specific knowledge to each product
+            Code Nest Software applies industry-specific knowledge to each product
             design and development project, using this background to streamline
             the product development life cycle.
           </SubHeading>
-        </SectionHeader>
+        </HeaderSection>
 
-        {/* Content Card Area */}
+        {/* --- 2. CARD CONTENT AREA --- */}
         <ContentLayout>
-          {/* --- LEFT CARD --- */}
+          
+          {/* LEFT PANEL (White) */}
           <LeftPanel>
             <TopContent>
               <CardHeader>
                 <TitleWrapper>
-                  {/* Colored Icon Box */}
+                  {/* Icon Box */}
                   <IconBox style={{ backgroundColor: current.color }}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M12 2L2 7L12 12L22 7L12 2Z"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M2 17L12 22L22 17"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M2 12L12 17L22 12"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
+                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="white" />
+                      <path d="M2 17L12 22L22 17" fill="white" opacity="0.6" />
+                      <path d="M2 12L12 17L22 12" fill="white" opacity="0.8" />
                     </svg>
                   </IconBox>
                   <IndustryTitle>{current.name}</IndustryTitle>
                 </TitleWrapper>
 
-                {/* Navigation Arrows */}
+                {/* Arrows */}
                 <NavControls>
                   <NavButton onClick={prev} aria-label="Previous">
                     <ChevronLeft size={18} />
@@ -134,9 +139,8 @@ export default function Industries() {
                 </NavControls>
               </CardHeader>
 
-              {/* Text Description */}
               <AnimatePresence mode="wait">
-                <TextContent
+                <TextWrapper
                   key={current.id}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -144,17 +148,21 @@ export default function Industries() {
                   transition={{ duration: 0.3 }}
                 >
                   <Description>{current.desc}</Description>
-                  <LearnMoreButton>
-                    Learn more
-                    <ArrowIconWrapper>
-                       <ArrowRight size={14} />
-                    </ArrowIconWrapper>
-                  </LearnMoreButton>
-                </TextContent>
+                  
+                  {/* Button */}
+                  <StyledButton $color={current.buttonColor} $iconColor={current.color}>
+                    <span className="text">Learn more</span>
+                    <span className="icon-box">
+                       <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M21 12l-18 12v-24z" />
+                       </svg>
+                    </span>
+                  </StyledButton>
+                </TextWrapper>
               </AnimatePresence>
             </TopContent>
 
-            {/* List Menu at Bottom */}
+            {/* Bottom List */}
             <BottomContent>
               <ListLabel>/ Industries</ListLabel>
               <MenuUl>
@@ -162,6 +170,7 @@ export default function Industries() {
                   <MenuLi
                     key={item.id}
                     $active={idx === currentIndex}
+                    $activeColor={item.buttonColor} 
                     onClick={() => setCurrentIndex(idx)}
                   >
                     {item.name}
@@ -171,24 +180,19 @@ export default function Industries() {
             </BottomContent>
           </LeftPanel>
 
-          {/* --- RIGHT PANEL (IMAGE) --- */}
+          {/* RIGHT PANEL (Grey Image Box) */}
           <RightPanel>
+            <BrandWatermark>{current.brandName}</BrandWatermark>
+            
             <AnimatePresence mode="wait">
               <ShowcaseContainer
                 key={current.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.4 }}
               >
-                {/* Brand Name Watermark (Top Right) */}
-                <BrandWatermark>{current.brandName}</BrandWatermark>
-
-                {/* Images */}
                 <ImageWrapper>
-                  {/* We map images. In the screenshot, there are two overlapping phones.
-                      If you only have one image, it will center. 
-                      If two, CSS will slightly stagger them. */}
                   {current.images.map((src, i) => (
                     <StyledImg
                       key={i}
@@ -196,12 +200,16 @@ export default function Industries() {
                       alt={`${current.name} mockup`}
                       $index={i}
                       $total={current.images.length}
+                      onError={(e) => {
+                         e.currentTarget.src = "https://placehold.co/600x800/png?text=Mobile+Mockup";
+                      }}
                     />
                   ))}
                 </ImageWrapper>
               </ShowcaseContainer>
             </AnimatePresence>
           </RightPanel>
+
         </ContentLayout>
       </MainContainer>
     </SectionWrapper>
@@ -213,13 +221,14 @@ export default function Industries() {
 const SectionWrapper = styled.section`
   width: 100%;
   padding: 100px 0;
-  background-color: #f7f7fa; /* Very light background for page */
-  font-family: 'Inter', sans-serif; /* Ensure you have this font imported in your layout */
+  /* Light Grey Page Background - Crucial for "White Card" effect */
+  background-color: #f9f9fb; 
+  font-family: 'Inter', sans-serif;
   color: #1c1c1c;
 `;
 
 const MainContainer = styled.div`
-  max-width: 1440px;
+  max-width: 1300px;
   margin: 0 auto;
   padding: 0 40px;
 
@@ -228,62 +237,51 @@ const MainContainer = styled.div`
   }
 `;
 
-// --- Headers ---
-
-const SectionHeader = styled.div`
+// --- HEADER SECTION ---
+const HeaderSection = styled.div`
   text-align: center;
-  margin-bottom: 70px;
+  margin-bottom: 70px; /* Space between header and cards */
 `;
 
 const MainHeading = styled.h2`
   font-size: 56px;
-  font-weight: 700;
-  color: #121212;
+  font-weight: 500;
+  color: #333;
   margin-bottom: 24px;
   letter-spacing: -1.5px;
-
-  @media (max-width: 768px) {
-    font-size: 36px;
-  }
 `;
 
 const SubHeading = styled.p`
-  max-width: 800px;
+  max-width: 700px;
   margin: 0 auto;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.6;
-  color: #6b6b6b;
+  color: #888;
+  font-weight: 400;
 `;
 
-// --- Layout Grid ---
-
+// --- LAYOUT ---
 const ContentLayout = styled.div`
   display: grid;
-  /* Exact layout ratio from screenshot (roughly 40% left, 60% right) */
-  grid-template-columns: 480px 1fr; 
-  gap: 24px; /* Small gap between the two white boxes */
+  grid-template-columns: 1fr 1fr; 
+  gap: 30px; /* The gap between White and Grey box */
   align-items: stretch;
-  min-height: 600px;
+  height: 620px;
 
-  @media (max-width: 1100px) {
+  @media (max-width: 1024px) {
     grid-template-columns: 1fr;
-    min-height: auto;
+    height: auto;
+    gap: 40px;
   }
 `;
 
-// --- Left Panel Styles ---
-
+// --- LEFT PANEL (WHITE) ---
 const LeftPanel = styled.div`
-  background: #ffffff;
-  /* Soft shadow */
-  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.03); 
-  border-radius: 4px; /* Slight rounded corners, not pill shaped */
-  padding: 48px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between; /* Pushes list to bottom */
-  position: relative;
-  height: 100%;
+  justify-content: space-between;
+  background: #ffffff; /* Pure White */
+  padding: 50px; /* Internal spacing */
 `;
 
 const TopContent = styled.div`
@@ -294,8 +292,8 @@ const TopContent = styled.div`
 const CardHeader = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 32px;
+  align-items: center;
+  margin-bottom: 40px;
 `;
 
 const TitleWrapper = styled.div`
@@ -305,100 +303,106 @@ const TitleWrapper = styled.div`
 `;
 
 const IconBox = styled.div`
-  width: 24px;
-  height: 24px;
-  border-radius: 4px; /* Small rounding */
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  
-  /* If you want purely color without icon, remove SVG inside in render */
-  svg {
-    opacity: 0.8; 
-    width: 14px;
-    height: 14px;
-  }
 `;
 
 const IndustryTitle = styled.h3`
-  font-size: 36px;
-  font-weight: 700; /* Bold title */
-  color: #121212;
+  font-size: 32px;
+  font-weight: 500;
+  color: #222;
   margin: 0;
   letter-spacing: -1px;
 `;
 
 const NavControls = styled.div`
   display: flex;
-  gap: 10px;
+  gap: 8px;
 `;
 
 const NavButton = styled.button`
-  width: 42px;
-  height: 42px;
-  border: 1px solid #e1e3e6;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #eee;
   background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #8a8a8a;
-  border-radius: 4px; /* Slight round */
+  color: #bbb;
   transition: all 0.2s;
 
   &:hover {
-    border-color: #248253;
-    color: #248253;
+    border-color: #333;
+    color: #333;
   }
 `;
 
-const TextContent = styled(motion.div)`
-  /* Container for desc + button */
+const TextWrapper = styled(motion.div)`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 `;
 
 const Description = styled.p`
   font-size: 16px;
-  line-height: 1.7;
-  color: #6b6b6b;
-  margin-bottom: 32px;
-  max-width: 95%;
+  line-height: 1.6;
+  color: #777;
+  margin-bottom: 35px;
+  max-width: 100%;
 `;
 
-const LearnMoreButton = styled.button`
-  background-color: #248253; 
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 14px;
+// --- BUTTON ---
+const StyledButton = styled.button<{ $color: string; $iconColor: string }>`
+  display: flex;
+  align-items: stretch;
+  background-color: ${({ $color }) => $color};
   border: none;
-  padding: 14px 24px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: 4px;
+  padding: 0;
   cursor: pointer;
-  transition: background 0.3s;
-
+  overflow: hidden;
+  transition: opacity 0.3s;
+  
   &:hover {
-    background-color: #0b373d;
+    opacity: 0.9;
+  }
+
+  .text {
+    color: #fff;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+  }
+
+  .icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    background-color: rgba(0,0,0,0.15);
+    border-left: 1px solid rgba(255,255,255,0.05);
+    color: ${({ $iconColor }) => $iconColor}; 
   }
 `;
 
-const ArrowIconWrapper = styled.span`
-  display: flex;
-  align-items: center;
-  margin-left: 20px; /* Space between text and arrow */
-`;
-
+// --- LIST ---
 const BottomContent = styled.div`
-  margin-top: 60px; /* Ensure space between content and list */
+  margin-top: 50px;
+  border-top: 1px solid #f5f5f5; /* Subtle separation */
+  padding-top: 30px;
 `;
 
 const ListLabel = styled.div`
-  font-size: 14px;
-  color: #999999;
-  margin-bottom: 24px;
-  text-transform: capitalize;
+  font-size: 16px;
+  color: #999;
+  margin-bottom: 20px;
+  font-weight: 400;
 `;
 
 const MenuUl = styled.ul`
@@ -408,25 +412,29 @@ const MenuUl = styled.ul`
   display: flex;
   flex-direction: column;
   gap: 12px;
-`;
-
-const MenuLi = styled.li<{ $active?: boolean }>`
-  font-size: 16px;
-  cursor: pointer;
-  color: ${({ $active }) => ($active ? "#0b373d" : "#d1d1d1")}; /* Blue active, Grey inactive */
-  font-weight: ${({ $active }) => ($active ? "700" : "500")};
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: ${({ $active }) => ($active ? "#0b373d" : "#888")};
+  height: 200px; /* Fixed height to prevent shifting */
+  overflow-y: auto;
+  
+  &::-webkit-scrollbar {
+    width: 0px;
   }
 `;
 
-// --- Right Panel Styles ---
+const MenuLi = styled.li<{ $active?: boolean; $activeColor?: string }>`
+  font-size: 16px;
+  cursor: pointer;
+  color: ${({ $active, $activeColor }) => ($active ? $activeColor : "#e0e0e0")};
+  font-weight: ${({ $active }) => ($active ? "600" : "500")};
+  transition: color 0.3s ease;
 
+  &:hover {
+    color: ${({ $active, $activeColor }) => ($active ? $activeColor : "#b0b0b0")};
+  }
+`;
+
+// --- RIGHT PANEL (GREY) ---
 const RightPanel = styled.div`
-  background: #f4f5f9; /* Light grey specific to Coax design */
-  border-radius: 4px;
+  background: #ebebed; /* Slightly darker than page BG, matches screenshot */
   position: relative;
   overflow: hidden;
   display: flex;
@@ -434,59 +442,54 @@ const RightPanel = styled.div`
   justify-content: center;
 `;
 
+const BrandWatermark = styled.div`
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #121212;
+  letter-spacing: 1px;
+  z-index: 10;
+  text-transform: uppercase;
+`;
+
 const ShowcaseContainer = styled(motion.div)`
   width: 100%;
   height: 100%;
   position: relative;
-`;
-
-const BrandWatermark = styled.div`
-  position: absolute;
-  top: 32px;
-  right: 32px;
-  font-size: 24px;
-  font-weight: 700;
-  color: #121212;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 `;
 
 const ImageWrapper = styled.div`
   width: 100%;
   height: 100%;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
 `;
 
 const StyledImg = styled.img<{ $index: number; $total: number }>`
-  /* Logic to handle overlapping images like in the screenshot */
   max-width: 80%;
   max-height: 80%;
-  position: absolute;
   object-fit: contain;
-  transition: transform 0.5s ease;
-  
-  /* Shadow for the devices */
-  filter: drop-shadow(0px 20px 40px rgba(0,0,0,0.15));
+  position: absolute;
+  filter: drop-shadow(0px 30px 60px rgba(0,0,0,0.12));
 
-  /* If 2 images, stagger them. 
-     Index 0 (back) -> slightly left and down
-     Index 1 (front) -> slightly right and up 
-  */
   ${({ $index, $total }) =>
     $total > 1 && $index === 0
       ? `
       z-index: 1;
-      transform: translate(-10%, 5%) scale(0.9);
+      transform: translate(-15%, 5%) scale(0.9);
       opacity: 0.9;
     `
       : $total > 1 && $index === 1
       ? `
       z-index: 2;
-      transform: translate(10%, -5%);
+      transform: translate(5%, -5%);
     `
       : `
       z-index: 1;
