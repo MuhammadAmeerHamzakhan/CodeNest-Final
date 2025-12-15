@@ -1,9 +1,8 @@
 "use client";
-
 import React, { useState } from "react";
 import styled from "styled-components";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, ArrowRight } from "react-feather";
+import { ChevronLeft, ChevronRight } from "react-feather";
 
 // --- Data Configuration ---
 const industries = [
@@ -12,8 +11,8 @@ const industries = [
     name: "Automotive",
     projectTitle: "Exclusive Car Finance",
     desc: "We engineered a high-speed platform for Exclusive Car Finance, featuring a custom Next.js architecture and an advanced rate calculator that increased lead capture by 40%.",
-    color: "#a3e040", // Lime Green
-    buttonColor: "#1a2ec0", // Deep Blue
+    color: "#a3e040",
+    buttonColor: "#1a2ec0",
     brandName: "DRIVE",
     images: ["/images/auto-finance.png"],
   },
@@ -22,7 +21,7 @@ const industries = [
     name: "SaaS",
     projectTitle: "Intuit Interactive",
     desc: "For Intuit, we performed a system-wide upgrade and feature enhancement. The new cloud architecture supports high-resolution media processing with AI integration.",
-    color: "#2ed573", 
+    color: "#2ed573",
     buttonColor: "#2f3542",
     brandName: "ALBUM",
     images: ["/images/saas-album.png"],
@@ -32,7 +31,7 @@ const industries = [
     name: "Healthcare",
     projectTitle: "Texas Autism Project",
     desc: "A full WordPress redesign focused on WCAG 2.1 accessibility. We created a calming, easy-to-navigate user interface specifically designed for families seeking care.",
-    color: "#00c2cb", 
+    color: "#00c2cb",
     buttonColor: "#008a91",
     brandName: "CARE",
     images: ["/images/autism-health.png"],
@@ -42,7 +41,7 @@ const industries = [
     name: "FinTech",
     projectTitle: "Choice Alliance",
     desc: "We rebuilt the Choice Alliance platform with bank-grade security protocols. The result is a high-performance investment portal with optimized core web vitals.",
-    color: "#eb5757", 
+    color: "#eb5757",
     buttonColor: "#b33939",
     brandName: "SECURE",
     images: ["/images/finance-shield.png"],
@@ -52,7 +51,7 @@ const industries = [
     name: "E-Commerce",
     projectTitle: "Velour Fashion",
     desc: "A headless Shopify solution built with Hydrogen. This lightning-fast storefront offers a seamless checkout experience that boosted conversion rates significantly.",
-    color: "#ffbb00", 
+    color: "#ffbb00",
     buttonColor: "#e67e22",
     brandName: "STYLE",
     images: ["/images/fashion-shop.png"],
@@ -62,7 +61,7 @@ const industries = [
     name: "Real Estate",
     projectTitle: "Urban Key",
     desc: "We developed an interactive map-based search tool with real-time MLS synchronization, allowing users to find properties faster and more accurately.",
-    color: "#9b51e0", 
+    color: "#9b51e0",
     buttonColor: "#8e44ad",
     brandName: "ESTATE",
     images: ["/images/real-estate.png"],
@@ -72,7 +71,7 @@ const industries = [
     name: "Logistics",
     projectTitle: "FleetTrack Pro",
     desc: "An AI-driven route optimization dashboard. This SaaS platform helps logistics companies reduce fuel costs and improve delivery times through smart tracking.",
-    color: "#2f80ed", 
+    color: "#2f80ed",
     buttonColor: "#1e3799",
     brandName: "MOVE",
     images: ["/images/logistics-fleet.png"],
@@ -82,7 +81,7 @@ const industries = [
     name: "EdTech",
     projectTitle: "BrightMind",
     desc: "An interactive Learning Management System (LMS) featuring video streaming integration and gamified progress tracking to keep students engaged.",
-    color: "#f2994a", 
+    color: "#f2994a",
     buttonColor: "#d35400",
     brandName: "LEARN",
     images: ["/images/edtech-lms.png"],
@@ -94,7 +93,8 @@ export default function Industries() {
   const current = industries[currentIndex];
 
   const next = () => setCurrentIndex((prev) => (prev + 1) % industries.length);
-  const prev = () => setCurrentIndex((prev) => (prev - 1 + industries.length) % industries.length);
+  const prev = () =>
+    setCurrentIndex((prev) => (prev - 1 + industries.length) % industries.length);
 
   return (
     <SectionWrapper>
@@ -111,7 +111,6 @@ export default function Industries() {
 
         {/* --- 2. CARD CONTENT AREA --- */}
         <ContentLayout>
-          
           {/* LEFT PANEL (White) */}
           <LeftPanel>
             <TopContent>
@@ -119,7 +118,7 @@ export default function Industries() {
                 <TitleWrapper>
                   {/* Icon Box */}
                   <IconBox style={{ backgroundColor: current.color }}>
-                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                       <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="white" />
                       <path d="M2 17L12 22L22 17" fill="white" opacity="0.6" />
                       <path d="M2 12L12 17L22 12" fill="white" opacity="0.8" />
@@ -148,14 +147,22 @@ export default function Industries() {
                   transition={{ duration: 0.3 }}
                 >
                   <Description>{current.desc}</Description>
-                  
+
                   {/* Button */}
-                  <StyledButton $color={current.buttonColor} $iconColor={current.color}>
+                  <StyledButton
+                    $color={current.buttonColor}
+                    $iconColor={current.color}
+                  >
                     <span className="text">Learn more</span>
                     <span className="icon-box">
-                       <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M21 12l-18 12v-24z" />
-                       </svg>
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                      >
+                        <path d="M21 12l-18 12v-24z" />
+                      </svg>
                     </span>
                   </StyledButton>
                 </TextWrapper>
@@ -170,7 +177,7 @@ export default function Industries() {
                   <MenuLi
                     key={item.id}
                     $active={idx === currentIndex}
-                    $activeColor={item.buttonColor} 
+                    $activeColor={item.buttonColor}
                     onClick={() => setCurrentIndex(idx)}
                   >
                     {item.name}
@@ -183,7 +190,7 @@ export default function Industries() {
           {/* RIGHT PANEL (Grey Image Box) */}
           <RightPanel>
             <BrandWatermark>{current.brandName}</BrandWatermark>
-            
+
             <AnimatePresence mode="wait">
               <ShowcaseContainer
                 key={current.id}
@@ -201,7 +208,8 @@ export default function Industries() {
                       $index={i}
                       $total={current.images.length}
                       onError={(e) => {
-                         e.currentTarget.src = "https://placehold.co/600x800/png?text=Mobile+Mockup";
+                        e.currentTarget.src =
+                          "https://placehold.co/600x800/png?text=Full+Cover+Image";
                       }}
                     />
                   ))}
@@ -209,7 +217,6 @@ export default function Industries() {
               </ShowcaseContainer>
             </AnimatePresence>
           </RightPanel>
-
         </ContentLayout>
       </MainContainer>
     </SectionWrapper>
@@ -221,9 +228,8 @@ export default function Industries() {
 const SectionWrapper = styled.section`
   width: 100%;
   padding: 100px 0;
-  /* Light Grey Page Background - Crucial for "White Card" effect */
-  background-color: #f9f9fb; 
-  font-family: 'Inter', sans-serif;
+  background-color: #f9f9fb;
+  font-family: "Inter", sans-serif;
   color: #1c1c1c;
 `;
 
@@ -240,7 +246,7 @@ const MainContainer = styled.div`
 // --- HEADER SECTION ---
 const HeaderSection = styled.div`
   text-align: center;
-  margin-bottom: 70px; /* Space between header and cards */
+  margin-bottom: 70px;
 `;
 
 const MainHeading = styled.h2`
@@ -263,8 +269,8 @@ const SubHeading = styled.p`
 // --- LAYOUT ---
 const ContentLayout = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr; 
-  gap: 30px; /* The gap between White and Grey box */
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
   align-items: stretch;
   height: 620px;
 
@@ -280,8 +286,8 @@ const LeftPanel = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #ffffff; /* Pure White */
-  padding: 50px; /* Internal spacing */
+  background: #ffffff;
+  padding: 50px;
 `;
 
 const TopContent = styled.div`
@@ -366,7 +372,7 @@ const StyledButton = styled.button<{ $color: string; $iconColor: string }>`
   cursor: pointer;
   overflow: hidden;
   transition: opacity 0.3s;
-  
+
   &:hover {
     opacity: 0.9;
   }
@@ -385,16 +391,16 @@ const StyledButton = styled.button<{ $color: string; $iconColor: string }>`
     align-items: center;
     justify-content: center;
     width: 50px;
-    background-color: rgba(0,0,0,0.15);
-    border-left: 1px solid rgba(255,255,255,0.05);
-    color: ${({ $iconColor }) => $iconColor}; 
+    background-color: rgba(0, 0, 0, 0.15);
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+    color: ${({ $iconColor }) => $iconColor};
   }
 `;
 
 // --- LIST ---
 const BottomContent = styled.div`
   margin-top: 50px;
-  border-top: 1px solid #f5f5f5; /* Subtle separation */
+  border-top: 1px solid #f5f5f5;
   padding-top: 30px;
 `;
 
@@ -412,9 +418,9 @@ const MenuUl = styled.ul`
   display: flex;
   flex-direction: column;
   gap: 12px;
-  height: 200px; /* Fixed height to prevent shifting */
+  height: 200px;
   overflow-y: auto;
-  
+
   &::-webkit-scrollbar {
     width: 0px;
   }
@@ -423,23 +429,25 @@ const MenuUl = styled.ul`
 const MenuLi = styled.li<{ $active?: boolean; $activeColor?: string }>`
   font-size: 16px;
   cursor: pointer;
-  color: ${({ $active, $activeColor }) => ($active ? $activeColor : "#e0e0e0")};
+  color: ${({ $active, $activeColor }) =>
+    $active ? $activeColor : "#e0e0e0"};
   font-weight: ${({ $active }) => ($active ? "600" : "500")};
   transition: color 0.3s ease;
 
   &:hover {
-    color: ${({ $active, $activeColor }) => ($active ? $activeColor : "#b0b0b0")};
+    color: ${({ $active, $activeColor }) =>
+      $active ? $activeColor : "#b0b0b0"};
   }
 `;
 
-// --- RIGHT PANEL (GREY) ---
+// --- RIGHT PANEL (UPDATED FOR FULL IMAGE COVER) ---
 const RightPanel = styled.div`
-  background: #ebebed; /* Slightly darker than page BG, matches screenshot */
+  background: #ebebed;
   position: relative;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  /* Removed align-items: center to let image fill the space */
+  display: block; 
+  height: 100%;
 `;
 
 const BrandWatermark = styled.div`
@@ -452,47 +460,42 @@ const BrandWatermark = styled.div`
   letter-spacing: 1px;
   z-index: 10;
   text-transform: uppercase;
+  /* Added a slight background fade for readability if image is dark */
+  background: rgba(255, 255, 255, 0.7);
+  padding: 4px 8px;
+  border-radius: 4px;
 `;
 
 const ShowcaseContainer = styled(motion.div)`
   width: 100%;
   height: 100%;
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 `;
 
 const ImageWrapper = styled.div`
   width: 100%;
   height: 100%;
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 `;
 
+// --- UPDATED IMAGE COMPONENT ---
 const StyledImg = styled.img<{ $index: number; $total: number }>`
-  max-width: 80%;
-  max-height: 80%;
-  object-fit: contain;
+  /* 1. Force Full Width and Height */
+  width: 100%;
+  height: 100%;
+  
+  /* 2. Cover the area (crops if aspect ratio is different) */
+  object-fit: cover; 
+  
   position: absolute;
-  filter: drop-shadow(0px 30px 60px rgba(0,0,0,0.12));
-
-  ${({ $index, $total }) =>
-    $total > 1 && $index === 0
-      ? `
-      z-index: 1;
-      transform: translate(-15%, 5%) scale(0.9);
-      opacity: 0.9;
-    `
-      : $total > 1 && $index === 1
-      ? `
-      z-index: 2;
-      transform: translate(5%, -5%);
-    `
-      : `
-      z-index: 1;
-      transform: translate(0, 0);
-    `}
+  top: 0;
+  left: 0;
+  
+  /* 3. Handle Overlay/Transitions */
+  /* If you have multiple images (like phones), this ensures they stack. 
+     If you just want one big background image, this still works fine. */
+  z-index: ${({ $index }) => ($index === 0 ? 1 : 2)};
+  
+  /* Optional: Add a subtle scale effect on hover or load */
+  transition: transform 0.5s ease-out;
 `;

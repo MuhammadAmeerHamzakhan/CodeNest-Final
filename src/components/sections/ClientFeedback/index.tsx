@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import styled from "styled-components";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Play, ArrowRight } from "react-feather";
@@ -16,17 +16,19 @@ type FeedbackItem = {
   logoSrc?: string;
   hasVideo?: boolean;
   ctaText?: string;
+  serviceTag?: string;
 };
 
 // --- Data ---
 const feedbacks: FeedbackItem[] = [
   {
     id: 1,
-    name: "Bohdan Zabawskyj",
+    name: "Bohdan Zabawskyj", // Updated Name
     role: "Co-founder and CPO at Fortay.ai",
     company: "Fortay.ai",
-    quote: "In my direct experience, I have found the engineering resources to be consistently professional and proficient. I will recommend COAX to any organization that's looking to execute on the evolution and growth of their platform.",
-    imgSrc: "/assets/feedback/bohdan.jpg",
+    quote: "Codenest helped us unify our brand identity. The custom WordPress site they built is fast, and the design tokens allow us to distribute assets automatically. Truly the perfect IT solution for our startup.",
+    imgSrc: "/assets/feedback/bohdan.jpg", 
+    serviceTag: "Web Design & Development",
     hasVideo: true,
   },
   {
@@ -34,60 +36,68 @@ const feedbacks: FeedbackItem[] = [
     name: "Dan Brooks",
     role: "President, Krytter",
     company: "Krytter",
-    quote: "I was most impressed by the quality of the end product. While my ideas formed the basis for the work, they delivered a far more superior product than I imagined with greater flexibility and viability of features.",
-    imgSrc: "/assets/feedback/dan.jpg",
+    quote: "Our strategy needed evolving. Codenest delivered exceptional SEO and a Google Ads campaign that doubled our traffic. They didn't just maintain our site; they optimized it for conversions.",
+    imgSrc: "/assets/feedback/dan.jpg", 
     logoSrc: "/assets/feedback/krytter-logo.png",
-    ctaText: "See the project",
+    serviceTag: "Digital Marketing & SEO",
+    ctaText: "View Case Study",
   },
   {
     id: 3,
     name: "Michael Smith",
-    role: "CTO at TechFlow",
+    role: "Product Owner",
     company: "TechFlow",
-    quote: "Their team integrated seamlessly with ours. The communication was transparent, and the delivery was always on time. A truly reliable partner.",
-    imgSrc: "/assets/feedback/michael.jpg",
-    ctaText: "Read case study",
+    quote: "We needed a complex iOS and Android solution. The team delivered a far superior product than imagined with great flexibility. Codenest is committed to the highest web standards.",
+    imgSrc: "/assets/feedback/michael.jpg", 
+    serviceTag: "Mobile App Development",
+    ctaText: "See the App",
   },
 ];
 
-// --- Animation Config ---
-const swipeConfidenceThreshold = 10000;
-const swipePower = (offset: number, velocity: number) => {
-  return Math.abs(offset) * velocity;
-};
-
-// Optimized variants for GPU performance
-const variants = {
+// --- The "Beautiful Circular Stack" Animation ---
+const stackVariants = {
   enter: (direction: number) => ({
-    x: direction > 0 ? "100%" : "-100%", 
+    // Starts small and centered (looks like it's behind the current one)
+    scale: 0.9,
     opacity: 0,
+    x: 0, 
     zIndex: 0,
-    scale: 1, // Keep scale 1 to reduce calculation
+    rotate: 0,
   }),
   center: {
-    zIndex: 1,
-    x: 0,
-    opacity: 1,
+    // Scales up to fill the frame
     scale: 1,
+    opacity: 1,
+    x: 0,
+    zIndex: 1,
+    rotate: 0,
   },
   exit: (direction: number) => ({
-    zIndex: 0,
-    x: direction < 0 ? "100%" : "-100%",
+    // Flies off in a circular arc
+    x: direction < 0 ? 300 : -300,
     opacity: 0,
-    scale: 1,
+    zIndex: 2, // Ensures the exiting card stays on top
+    rotate: direction < 0 ? 15 : -15, // The circular rotation
   }),
+};
+
+// Physics: Spring allows for that "Real Card" feel
+const stackTransition: any = {
+  x: { type: "spring", stiffness: 300, damping: 30 },
+  opacity: { duration: 0.2 },
+  scale: { duration: 0.4 }, // Slower scale for the "reveal" effect
+  rotate: { duration: 0.4 }
 };
 
 export default function ClientFeedback() {
   const [[page, direction], setPage] = useState([0, 0]);
 
-  // Infinite looping logic
-  const feedbackIndex = Math.abs(page % feedbacks.length);
+  // Infinite Loop Logic
+  const feedbackIndex = ((page % feedbacks.length) + feedbacks.length) % feedbacks.length;
   const current = feedbacks[feedbackIndex];
 
-  // --- Aggressive Image Preloading ---
+  // --- Preloader (Crucial for smoothness) ---
   useEffect(() => {
-    // Preload all images immediately to prevent lag on swipe
     feedbacks.forEach((item) => {
       const img = new Image();
       img.src = item.imgSrc;
@@ -98,14 +108,23 @@ export default function ClientFeedback() {
     });
   }, []);
 
-  const paginate = (newDirection: number) => {
-    setPage([page + newDirection, newDirection]);
-  };
+  const paginate = useCallback((newDirection: number) => {
+    setPage((prev) => [prev[0] + newDirection, newDirection]);
+  }, []);
 
   return (
     <Section>
       <Container>
-        <HeaderTitle>Client feedback</HeaderTitle>
+        {/* --- Header --- */}
+        <HeaderWrapper>
+          <SubHeader>Codenest Philosophy</SubHeader>
+          <HeaderTitle>What our partners say about Codenest</HeaderTitle>
+          <HeaderDesc>
+            We provide perfect IT Solutions & Technology for any Startups. 
+            Our developers are committed to maintaining the highest web standards 
+            so that your site helps you unify your brand identity.
+          </HeaderDesc>
+        </HeaderWrapper>
 
         <SliderWrapper>
           <DecorLine viewBox="0 0 400 200" fill="none">
@@ -117,6 +136,7 @@ export default function ClientFeedback() {
             />
           </DecorLine>
 
+          {/* Background Layers creating the "Stack" look */}
           <StackLayerOne />
           <StackLayerTwo />
 
@@ -125,23 +145,19 @@ export default function ClientFeedback() {
               <MotionCard
                 key={page}
                 custom={direction}
-                variants={variants}
+                variants={stackVariants}
                 initial="enter"
                 animate="center"
                 exit="exit"
-                // Smoother easing function instead of spring (lighter on CPU)
-                transition={{
-                  x: { type: "tween", ease: "easeInOut", duration: 0.4 },
-                  opacity: { duration: 0.2 }
-                }}
+                transition={stackTransition}
                 drag="x"
                 dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={1}
+                dragElastic={0.5}
                 onDragEnd={(e, { offset, velocity }) => {
-                  const swipe = swipePower(offset.x, velocity.x);
-                  if (swipe < -swipeConfidenceThreshold) {
+                  const swipe = Math.abs(offset.x) * velocity.x;
+                  if (swipe < -100 || offset.x < -100) {
                     paginate(1);
-                  } else if (swipe > swipeConfidenceThreshold) {
+                  } else if (swipe > 100 || offset.x > 100) {
                     paginate(-1);
                   }
                 }}
@@ -153,8 +169,8 @@ export default function ClientFeedback() {
                   <ProfileImg 
                     src={current.imgSrc} 
                     alt={current.name} 
-                    loading="eager" // Force immediate load
-                    decoding="async"
+                    loading="eager"
+                    draggable="false" 
                   />
                   {current.hasVideo && (
                     <VideoBtn>
@@ -164,12 +180,16 @@ export default function ClientFeedback() {
                 </ImageSide>
 
                 <ContentSide>
+                  <ServiceTag>{current.serviceTag}</ServiceTag>
                   <QuoteIcon>“</QuoteIcon>
                   <QuoteText>{current.quote}</QuoteText>
+                  
                   <AuthorBlock>
                     <AuthorName>{current.name}</AuthorName>
                     <AuthorRole>{current.role}</AuthorRole>
+                    <AuthorCompany>{current.company}</AuthorCompany>
                   </AuthorBlock>
+                  
                   {current.ctaText && (
                     <CtaButton>
                       {current.ctaText}
@@ -181,6 +201,7 @@ export default function ClientFeedback() {
             </AnimatePresence>
           </CardWindow>
 
+          {/* Controls */}
           <Controls>
             <NavBtn onClick={() => paginate(-1)}>
               <ChevronLeft size={20} />
@@ -211,30 +232,49 @@ const Container = styled.div`
   position: relative;
 `;
 
-const HeaderTitle = styled.h2`
+// --- Header ---
+const HeaderWrapper = styled.div`
   text-align: center;
-  font-size: 56px;
-  font-weight: 500;
+  max-width: 700px;
+  margin: 0 auto 60px;
+`;
+
+const SubHeader = styled.h4`
+  color: #28a665;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin-bottom: 16px;
+`;
+
+const HeaderTitle = styled.h2`
+  font-size: 48px;
+  font-weight: 600;
   color: #09323b;
-  margin-bottom: 60px;
-  letter-spacing: -1.5px;
-  
-  /* Hardware acceleration for text */
-  transform: translateZ(0);
+  margin-bottom: 24px;
+  line-height: 1.1;
 
   @media (max-width: 768px) {
-    font-size: 36px;
+    font-size: 32px;
   }
 `;
 
+const HeaderDesc = styled.p`
+  font-size: 18px;
+  color: #555;
+  line-height: 1.6;
+`;
+
+// --- Slider ---
 const SliderWrapper = styled.div`
   position: relative;
   width: 100%;
   max-width: 980px;
   margin: 0 auto;
   height: 480px; 
-  /* Reduce paint costs */
-  transform: translate3d(0, 0, 0);
+  /* Perspective creates the 3D feel for the circular rotation */
+  perspective: 1200px; 
 
   @media (max-width: 850px) {
     height: auto;
@@ -251,10 +291,6 @@ const DecorLine = styled.svg`
   z-index: 0;
   opacity: 1;
   pointer-events: none;
-  path {
-    stroke: #0a313b;
-    stroke-width: 3px;
-  }
 `;
 
 const StackLayerOne = styled.div`
@@ -264,10 +300,9 @@ const StackLayerOne = styled.div`
   right: -10px;
   bottom: -10px;
   height: 100%;
-  background: rgba(164, 224, 64, 0.3);
+  background: rgba(164, 224, 64, 0.3); 
   border-radius: 4px;
   z-index: 1;
-  /* Simpler clip path */
   clip-path: polygon(0 0, 100% 0, 100% 85%, 93% 100%, 0 100%);
 `;
 
@@ -278,7 +313,7 @@ const StackLayerTwo = styled.div`
   right: -20px;
   bottom: -20px;
   height: 100%;
-  background: #28a665;
+  background: #28a665; 
   border-radius: 4px;
   z-index: 0;
   clip-path: polygon(0 0, 100% 0, 100% 85%, 93% 100%, 0 100%);
@@ -289,13 +324,13 @@ const CardWindow = styled.div`
   z-index: 10;
   width: 100%;
   height: 100%;
+  /* Removed overflow:hidden to allow card to fly "out" circularly */
   overflow: visible; 
-  /* Create new stacking context */
-  isolation: isolate; 
+  border-radius: 4px;
 `;
 
 const MotionCard = styled(motion.div)`
-  background-color: #ffff; 
+  background-color: #ffffff;
   width: 100%;
   height: 100%;
   display: grid;
@@ -304,15 +339,15 @@ const MotionCard = styled(motion.div)`
   top: 0;
   left: 0;
   cursor: grab;
-  overflow: hidden; 
+  /* GPU Acceleration */
+  will-change: transform, opacity; 
+  box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+  /* The shape */
   clip-path: polygon(0 0, 100% 0, 100% 85%, 92% 100%, 0 100%);
   border-radius: 4px;
-  
-  /* --- PERFORMANCE FIXES --- */
-  will-change: transform, opacity; /* Tell browser this moves */
-  transform: translate3d(0, 0, 0); /* Force GPU */
-  backface-visibility: hidden; /* Prevent flickering */
-  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+
+  /* Sets the pivot point for the circular rotation (Bottom Center feel) */
+  transform-origin: 50% 120%;
 
   &:active {
     cursor: grabbing;
@@ -323,8 +358,6 @@ const MotionCard = styled(motion.div)`
     grid-template-rows: 350px auto;
     clip-path: none;
     border-radius: 12px;
-    height: auto;
-    min-height: 100%;
   }
 `;
 
@@ -333,8 +366,6 @@ const ImageSide = styled.div`
   background-color: #f0f0f0;
   height: 100%; 
   width: 100%;
-  /* Fix image flicker */
-  transform: translateZ(0);
 `;
 
 const ProfileImg = styled.img`
@@ -391,6 +422,15 @@ const ContentSide = styled.div`
   }
 `;
 
+const ServiceTag = styled.div`
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #28a665;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+`;
+
 const QuoteIcon = styled.div`
   font-size: 60px;
   line-height: 1;
@@ -418,9 +458,22 @@ const AuthorName = styled.div`
   margin-bottom: 4px;
 `;
 
-const AuthorRole = styled.div`
+const AuthorRole = styled.span`
   font-size: 14px;
   color: #444;
+`;
+
+const AuthorCompany = styled.span`
+  font-size: 14px;
+  color: #28a665;
+  font-weight: 600;
+  margin-left: 6px;
+  
+  &:before {
+    content: "|";
+    margin-right: 6px;
+    color: #ccc;
+  }
 `;
 
 const CtaButton = styled.button`
@@ -466,10 +519,11 @@ const NavBtn = styled.button`
   cursor: pointer;
   color: #888;
   transition: all 0.2s;
-  margin-bottom: -20px;
+  border-radius: 50%; 
 
   &:hover {
     border-color: #28a665;
     color: #28a665;
+    transform: scale(1.1);
   }
 `;
