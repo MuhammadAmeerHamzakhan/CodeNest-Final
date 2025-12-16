@@ -2,7 +2,14 @@
 
 import React, { useState, useCallback, useEffect } from "react";
 import styled from "styled-components";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  Variants,
+  PanInfo,
+  useAnimation,
+  Transition
+} from "framer-motion";
 import { ChevronLeft, ChevronRight, Play, ArrowRight } from "react-feather";
 
 // --- Types ---
@@ -23,11 +30,11 @@ type FeedbackItem = {
 const feedbacks: FeedbackItem[] = [
   {
     id: 1,
-    name: "Bohdan Zabawskyj", // Updated Name
+    name: "Bohdan Zabawskyj",
     role: "Co-founder and CPO at Fortay.ai",
     company: "Fortay.ai",
     quote: "Codenest helped us unify our brand identity. The custom WordPress site they built is fast, and the design tokens allow us to distribute assets automatically. Truly the perfect IT solution for our startup.",
-    imgSrc: "/assets/feedback/bohdan.jpg", 
+    imgSrc: "/assets/feedback/bohdan.jpg",
     serviceTag: "Web Design & Development",
     hasVideo: true,
   },
@@ -37,7 +44,7 @@ const feedbacks: FeedbackItem[] = [
     role: "President, Krytter",
     company: "Krytter",
     quote: "Our strategy needed evolving. Codenest delivered exceptional SEO and a Google Ads campaign that doubled our traffic. They didn't just maintain our site; they optimized it for conversions.",
-    imgSrc: "/assets/feedback/dan.jpg", 
+    imgSrc: "/assets/feedback/dan.jpg",
     logoSrc: "/assets/feedback/krytter-logo.png",
     serviceTag: "Digital Marketing & SEO",
     ctaText: "View Case Study",
@@ -48,55 +55,60 @@ const feedbacks: FeedbackItem[] = [
     role: "Product Owner",
     company: "TechFlow",
     quote: "We needed a complex iOS and Android solution. The team delivered a far superior product than imagined with great flexibility. Codenest is committed to the highest web standards.",
-    imgSrc: "/assets/feedback/michael.jpg", 
+    imgSrc: "/assets/feedback/michael.jpg",
     serviceTag: "Mobile App Development",
     ctaText: "See the App",
   },
 ];
 
-// --- The "Beautiful Circular Stack" Animation ---
-const stackVariants = {
+// --- ANIMATION CONFIGURATION ---
+
+// FIXED: Explicitly typed as a tuple of 4 numbers to satisfy Framer Motion types
+const TRANSITION_EASE: [number, number, number, number] = [0.25, 0.8, 0.25, 1];
+
+// 2. Inner Content Variants (The Wipe/Slide Effect)
+const contentVariants: Variants = {
   enter: (direction: number) => ({
-    // Starts small and centered (looks like it's behind the current one)
-    scale: 0.9,
+    // If Next: Start right (80px), opacity 0
+    // If Prev: Start left (-80px), opacity 0
+    x: direction > 0 ? 80 : -80,
     opacity: 0,
-    x: 0, 
-    zIndex: 0,
-    rotate: 0,
+    scale: 0.98, // Slight shrink for depth
+    zIndex: 2,
   }),
   center: {
-    // Scales up to fill the frame
-    scale: 1,
-    opacity: 1,
+    zIndex: 2,
     x: 0,
-    zIndex: 1,
-    rotate: 0,
+    opacity: 1,
+    scale: 1,
+    transition: {
+      duration: 0.6,
+      ease: TRANSITION_EASE,
+    },
   },
   exit: (direction: number) => ({
-    // Flies off in a circular arc
-    x: direction < 0 ? 300 : -300,
+    zIndex: 1,
+    // If Next: Exit left (-80px)
+    // If Prev: Exit right (80px)
+    x: direction < 0 ? 80 : -80,
     opacity: 0,
-    zIndex: 2, // Ensures the exiting card stays on top
-    rotate: direction < 0 ? 15 : -15, // The circular rotation
+    scale: 0.98, // Slight shrink for depth
+    transition: {
+      duration: 0.5,
+      ease: TRANSITION_EASE,
+    },
   }),
-};
-
-// Physics: Spring allows for that "Real Card" feel
-const stackTransition: any = {
-  x: { type: "spring", stiffness: 300, damping: 30 },
-  opacity: { duration: 0.2 },
-  scale: { duration: 0.4 }, // Slower scale for the "reveal" effect
-  rotate: { duration: 0.4 }
 };
 
 export default function ClientFeedback() {
   const [[page, direction], setPage] = useState([0, 0]);
+  const cardControls = useAnimation();
 
   // Infinite Loop Logic
   const feedbackIndex = ((page % feedbacks.length) + feedbacks.length) % feedbacks.length;
   const current = feedbacks[feedbackIndex];
 
-  // --- Preloader (Crucial for smoothness) ---
+  // --- Preloader ---
   useEffect(() => {
     feedbacks.forEach((item) => {
       const img = new Image();
@@ -112,6 +124,26 @@ export default function ClientFeedback() {
     setPage((prev) => [prev[0] + newDirection, newDirection]);
   }, []);
 
+  // --- Effect: Container "Micro-Interaction" Pulse ---
+  // This animates the CARD SHELL when the content changes
+  useEffect(() => {
+    cardControls.start({
+      scale: [0.98, 1], // The "thud" effect
+      y: [6, 0],       // Slight vertical movement
+      transition: { duration: 0.5, ease: "easeOut" }
+    });
+  }, [page, cardControls]);
+
+  // Drag Handler
+  const handleDragEnd = (e: MouseEvent | TouchEvent | PointerEvent, { offset, velocity }: PanInfo) => {
+    const swipe = Math.abs(offset.x) * velocity.x;
+    if (swipe < -100 || offset.x < -80) {
+      paginate(1);
+    } else if (swipe > 100 || offset.x > 80) {
+      paginate(-1);
+    }
+  };
+
   return (
     <Section>
       <Container>
@@ -120,9 +152,8 @@ export default function ClientFeedback() {
           <SubHeader>Codenest Philosophy</SubHeader>
           <HeaderTitle>What our partners say about Codenest</HeaderTitle>
           <HeaderDesc>
-            We provide perfect IT Solutions & Technology for any Startups. 
-            Our developers are committed to maintaining the highest web standards 
-            so that your site helps you unify your brand identity.
+            We provide perfect IT Solutions & Technology for any Startups.
+            Our developers are committed to maintaining the highest web standards.
           </HeaderDesc>
         </HeaderWrapper>
 
@@ -136,69 +167,73 @@ export default function ClientFeedback() {
             />
           </DecorLine>
 
-          {/* Background Layers creating the "Stack" look */}
+          {/* Background Layers */}
           <StackLayerOne />
           <StackLayerTwo />
 
           <CardWindow>
-            <AnimatePresence initial={false} custom={direction} mode="popLayout">
-              <MotionCard
-                key={page}
-                custom={direction}
-                variants={stackVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={stackTransition}
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.5}
-                onDragEnd={(e, { offset, velocity }) => {
-                  const swipe = Math.abs(offset.x) * velocity.x;
-                  if (swipe < -100 || offset.x < -100) {
-                    paginate(1);
-                  } else if (swipe > 100 || offset.x > 100) {
-                    paginate(-1);
-                  }
-                }}
-              >
-                <ImageSide>
-                  {current.logoSrc && (
-                    <LogoOverlay src={current.logoSrc} alt="logo" />
-                  )}
-                  <ProfileImg 
-                    src={current.imgSrc} 
-                    alt={current.name} 
-                    loading="eager"
-                    draggable="false" 
-                  />
-                  {current.hasVideo && (
-                    <VideoBtn>
-                      Watch video <Play size={12} fill="currentColor" style={{ marginLeft: 6 }} />
-                    </VideoBtn>
-                  )}
-                </ImageSide>
+            {/* 
+              CARD FRAME:
+              - Handles the "Micro Pulse" animation via cardControls
+              - Has overflow: hidden to mask the sliding content
+            */}
+            <CardFrame animate={cardControls}>
+              {/* 
+                ANIMATE PRESENCE:
+                - mode="popLayout" ensures the new slide enters while the old one exits (wipe feel)
+                - custom={direction} passes direction to variants
+              */}
+              <AnimatePresence initial={false} custom={direction} mode="popLayout">
+                <InnerGrid
+                  key={page}
+                  custom={direction}
+                  variants={contentVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  // Drag Logic
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.05}
+                  onDragEnd={handleDragEnd}
+                >
+                  <ImageSide>
+                    {current.logoSrc && (
+                      <LogoOverlay src={current.logoSrc} alt="logo" />
+                    )}
+                    <ProfileImg
+                      src={current.imgSrc}
+                      alt={current.name}
+                      draggable="false"
+                    />
+                    {current.hasVideo && (
+                      <VideoBtn>
+                        Watch video <Play size={12} fill="currentColor" style={{ marginLeft: 6 }} />
+                      </VideoBtn>
+                    )}
+                  </ImageSide>
 
-                <ContentSide>
-                  <ServiceTag>{current.serviceTag}</ServiceTag>
-                  <QuoteIcon>“</QuoteIcon>
-                  <QuoteText>{current.quote}</QuoteText>
-                  
-                  <AuthorBlock>
-                    <AuthorName>{current.name}</AuthorName>
-                    <AuthorRole>{current.role}</AuthorRole>
-                    <AuthorCompany>{current.company}</AuthorCompany>
-                  </AuthorBlock>
-                  
-                  {current.ctaText && (
-                    <CtaButton>
-                      {current.ctaText}
-                      <ArrowRight size={14} style={{ marginLeft: 6 }} />
-                    </CtaButton>
-                  )}
-                </ContentSide>
-              </MotionCard>
-            </AnimatePresence>
+                  <ContentSide>
+                    <ServiceTag>{current.serviceTag}</ServiceTag>
+                    <QuoteIcon>“</QuoteIcon>
+                    <QuoteText>{current.quote}</QuoteText>
+
+                    <AuthorBlock>
+                      <AuthorName>{current.name}</AuthorName>
+                      <AuthorRole>{current.role}</AuthorRole>
+                      <AuthorCompany>{current.company}</AuthorCompany>
+                    </AuthorBlock>
+
+                    {current.ctaText && (
+                      <CtaButton>
+                        {current.ctaText}
+                        <ArrowRight size={14} style={{ marginLeft: 6 }} />
+                      </CtaButton>
+                    )}
+                  </ContentSide>
+                </InnerGrid>
+              </AnimatePresence>
+            </CardFrame>
           </CardWindow>
 
           {/* Controls */}
@@ -273,8 +308,6 @@ const SliderWrapper = styled.div`
   max-width: 980px;
   margin: 0 auto;
   height: 480px; 
-  /* Perspective creates the 3D feel for the circular rotation */
-  perspective: 1200px; 
 
   @media (max-width: 850px) {
     height: auto;
@@ -324,30 +357,44 @@ const CardWindow = styled.div`
   z-index: 10;
   width: 100%;
   height: 100%;
-  /* Removed overflow:hidden to allow card to fly "out" circularly */
-  overflow: visible; 
   border-radius: 4px;
+  /* Do not use overflow hidden here if using custom stack layers, 
+     but helpful for container alignment */
 `;
 
-const MotionCard = styled(motion.div)`
+// VISUAL SHELL - Fixed
+const CardFrame = styled(motion.div)`
   background-color: #ffffff;
   width: 100%;
   height: 100%;
-  display: grid;
-  grid-template-columns: 42% 58%; 
-  position: absolute;
-  top: 0;
-  left: 0;
-  cursor: grab;
-  /* GPU Acceleration */
-  will-change: transform, opacity; 
+  position: relative;
   box-shadow: 0 15px 50px rgba(0,0,0,0.1);
   /* The shape */
   clip-path: polygon(0 0, 100% 0, 100% 85%, 92% 100%, 0 100%);
   border-radius: 4px;
+  /* CRITICAL: Masks the sliding inner content */
+  overflow: hidden;
 
-  /* Sets the pivot point for the circular rotation (Bottom Center feel) */
-  transform-origin: 50% 120%;
+  @media (max-width: 850px) {
+    clip-path: none;
+    border-radius: 12px;
+  }
+`;
+
+// ANIMATED CONTENT - Swaps Inside
+const InnerGrid = styled(motion.div)`
+  /* Position Absolute + W/H 100% ensures perfect overlap during wipe */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  display: grid;
+  grid-template-columns: 42% 58%;
+  cursor: grab;
+  will-change: transform, opacity;
+  background-color: #ffffff; /* Ensure opacity fades work against white */
 
   &:active {
     cursor: grabbing;
@@ -356,8 +403,6 @@ const MotionCard = styled(motion.div)`
   @media (max-width: 850px) {
     grid-template-columns: 1fr;
     grid-template-rows: 350px auto;
-    clip-path: none;
-    border-radius: 12px;
   }
 `;
 
@@ -374,6 +419,7 @@ const ProfileImg = styled.img`
   object-fit: cover; 
   object-position: top center;
   display: block;
+  pointer-events: none; 
 `;
 
 const LogoOverlay = styled.img`
@@ -387,6 +433,7 @@ const LogoOverlay = styled.img`
   background: #fff;
   padding: 8px;
   border-radius: 4px;
+  pointer-events: none;
 `;
 
 const VideoBtn = styled.button`

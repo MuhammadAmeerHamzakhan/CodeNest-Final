@@ -1,5 +1,6 @@
 "use client";
-import React, { useState } from "react";
+
+import React, { useState, useEffect } from "react"; // 1. Added useEffect here
 import styled from "styled-components";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "react-feather";
@@ -96,6 +97,19 @@ export default function Industries() {
   const prev = () =>
     setCurrentIndex((prev) => (prev - 1 + industries.length) % industries.length);
 
+  // --- 2. ADDED AUTOMATION LOGIC ---
+  useEffect(() => {
+    // This creates a timer that runs the 'next' function every 4000ms (4 seconds)
+    const interval = setInterval(() => {
+      next();
+    }, 4000);
+
+    // This cleans up the timer when the component unmounts or when currentIndex changes.
+    // This ensures that if a user manually clicks a button, the 4-second timer resets
+    // so it doesn't jump immediately after a manual click.
+    return () => clearInterval(interval);
+  }, [currentIndex]); 
+
   return (
     <SectionWrapper>
       <MainContainer>
@@ -103,9 +117,9 @@ export default function Industries() {
         <HeaderSection>
           <MainHeading>Industries we serve</MainHeading>
           <SubHeading>
-            Code Nest Software applies industry-specific knowledge to each product
-            design and development project, using this background to streamline
-            the product development life cycle.
+            Code Nest Software applies industry-specific knowledge to each
+            product design and development project, using this background to
+            streamline the product development life cycle.
           </SubHeading>
         </HeaderSection>
 
@@ -120,8 +134,16 @@ export default function Industries() {
                   <IconBox style={{ backgroundColor: current.color }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                       <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="white" />
-                      <path d="M2 17L12 22L22 17" fill="white" opacity="0.6" />
-                      <path d="M2 12L12 17L22 12" fill="white" opacity="0.8" />
+                      <path
+                        d="M2 17L12 22L22 17"
+                        fill="white"
+                        opacity="0.6"
+                      />
+                      <path
+                        d="M2 12L12 17L22 12"
+                        fill="white"
+                        opacity="0.8"
+                      />
                     </svg>
                   </IconBox>
                   <IndustryTitle>{current.name}</IndustryTitle>
@@ -190,7 +212,6 @@ export default function Industries() {
           {/* RIGHT PANEL (Grey Image Box) */}
           <RightPanel>
             <BrandWatermark>{current.brandName}</BrandWatermark>
-
             <AnimatePresence mode="wait">
               <ShowcaseContainer
                 key={current.id}
@@ -445,8 +466,7 @@ const RightPanel = styled.div`
   background: #ebebed;
   position: relative;
   overflow: hidden;
-  /* Removed align-items: center to let image fill the space */
-  display: block; 
+  display: block;
   height: 100%;
 `;
 
@@ -460,7 +480,6 @@ const BrandWatermark = styled.div`
   letter-spacing: 1px;
   z-index: 10;
   text-transform: uppercase;
-  /* Added a slight background fade for readability if image is dark */
   background: rgba(255, 255, 255, 0.7);
   padding: 4px 8px;
   border-radius: 4px;
@@ -480,22 +499,12 @@ const ImageWrapper = styled.div`
 
 // --- UPDATED IMAGE COMPONENT ---
 const StyledImg = styled.img<{ $index: number; $total: number }>`
-  /* 1. Force Full Width and Height */
   width: 100%;
   height: 100%;
-  
-  /* 2. Cover the area (crops if aspect ratio is different) */
-  object-fit: cover; 
-  
+  object-fit: cover;
   position: absolute;
   top: 0;
   left: 0;
-  
-  /* 3. Handle Overlay/Transitions */
-  /* If you have multiple images (like phones), this ensures they stack. 
-     If you just want one big background image, this still works fine. */
   z-index: ${({ $index }) => ($index === 0 ? 1 : 2)};
-  
-  /* Optional: Add a subtle scale effect on hover or load */
   transition: transform 0.5s ease-out;
 `;

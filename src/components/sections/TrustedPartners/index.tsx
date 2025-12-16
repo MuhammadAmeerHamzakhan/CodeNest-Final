@@ -10,127 +10,102 @@ type PartnerItem = {
   desc: string;
   badge?: string;
   imgSrc: string;
-  isRound?: boolean; // Styling helper for round vs rectangular logos
 };
 
-// --- Data Configuration (Updated with Local Paths) ---
+// --- Data ---
 const partners: PartnerItem[] = [
   {
     id: "iso9001",
     title: "ISO 9001",
     desc: "Certified to comply with the international standards of quality management.",
-    badge: "ISO-certified",
-    // file: public/images/iso-9001.png
+    badge: "ISO-CERTIFIED",
     imgSrc: "/images/iso-9001.png",
-    isRound: true,
   },
   {
     id: "clutch",
     title: "Clutch",
     desc: "4.9 of 5 (17 reviews)",
-    badge: "★ 4.9 of 5",
-    // file: public/images/clutch-logo.png
+    badge: "★ 4.9 OF 5",
     imgSrc: "/images/clutch-logo.png",
   },
   {
     id: "upwork",
     title: "Upwork",
     desc: "Job Success Upwork's Top Rated Agency.",
-    badge: "★ 100% Job Success",
-    // file: public/images/upwork-logo.png
+    badge: "★ 100% JOB SUCCESS",
     imgSrc: "/images/upwork-logo.png",
   },
   {
     id: "gbta",
     title: "GBTA",
     desc: "Member of Global Travel Business Association.",
-    // file: public/images/gbta-logo.png
     imgSrc: "/images/gbta-logo.png",
   },
   {
     id: "techuk",
     title: "techUK",
     desc: "Member of the UK's technology trade association.",
-    // file: public/images/techuk-logo.png
     imgSrc: "/images/techuk-logo.png",
   },
   {
     id: "itukraine",
     title: "IT Ukraine Association",
     desc: "Members of the largest IT Community in Ukraine.",
-    // file: public/images/it-ukraine.png
-    imgSrc: "/images/it-ukraine.png", 
+    imgSrc: "/images/it-ukraine.png",
   },
   {
     id: "iso27001",
     title: "ISO/IEC 27001:2022",
     desc: "Certified to comply with the international standards of information security.",
-    // file: public/images/iso-27001.png
-    imgSrc: "/images/iso-27001.png", 
-    isRound: true,
+    imgSrc: "/images/iso-27001.png",
   },
   {
     id: "webflow",
     title: "Webflow Experts",
     desc: "Confirmation that we provide high-quality services.",
-    // file: public/images/webflow-expert.png
-    imgSrc: "/images/webflow-expert.png", 
-    isRound: true,
+    imgSrc: "/images/webflow-expert.png",
   },
   {
     id: "scrum",
     title: "Professional Scrum Master™ I",
     desc: "The certificate confirms the successful use of Scrum by our project managers.",
-    // file: public/images/psm-scrum.png
-    imgSrc: "/images/psm-scrum.png", 
-    isRound: true,
+    imgSrc: "/images/psm-scrum.png",
   },
   {
     id: "googlecloud",
     title: "Google Cloud Certified",
     desc: "Cloud Digital Leader.",
-    // file: public/images/google-cloud.png
-    imgSrc: "/images/google-cloud.png", 
+    imgSrc: "/images/google-cloud.png",
   },
   {
     id: "aws-arch",
     title: "AWS Certified",
     desc: "AWS Solutions Architect Associate.",
-    // file: public/images/aws-arch.png
-    imgSrc: "/images/aws-arch.png", 
-    isRound: true,
+    imgSrc: "/images/aws-arch.png",
   },
   {
     id: "aws-sys",
     title: "AWS Certified",
     desc: "AWS SysOps Administrator Associate.",
-    // file: public/images/aws-sysops.png
-    imgSrc: "/images/aws-sysops.png", 
-    isRound: true,
+    imgSrc: "/images/aws-sysops.png",
   },
   {
     id: "clutch-award-1",
     title: "Top Clutch Award",
     desc: "Top app developers in supply chain, logistics & transport.",
-    // file: public/images/clutch-award-supply.png
-    imgSrc: "/images/clutch-award-supply.png", 
-    isRound: true,
+    imgSrc: "/images/clutch-award-supply.png",
   },
   {
     id: "clutch-award-2",
     title: "Top Clutch Award",
     desc: "Top app developers in hospitality & leisure.",
-    // file: public/images/clutch-award-hosp.png
-    imgSrc: "/images/clutch-award-hosp.png", 
-    isRound: true,
+    imgSrc: "/images/clutch-award-hosp.png",
   },
   {
     id: "clutch-award-3",
     title: "Top Clutch Award",
     desc: "Top app developers in GPS, navigation & GIS.",
-    // file: public/images/clutch-award-gps.png
-    imgSrc: "/images/clutch-award-gps.png", 
-    isRound: true,
+    imgSrc: "/images/clutch-award-gps.png",
   },
 ];
 
@@ -140,49 +115,40 @@ export default function TrustedPartners() {
       <Container>
         {/* --- Header --- */}
         <HeaderWrapper>
-          <IconWrapper>
-            {/* Minimalist Blue Grid Icon */}
+          <HeaderIcon>
+             {/* Minimalist Blue Grid Icon */}
              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
                <path d="M4 4H10V10H4V4Z" fill="#1C53D6"/>
                <path d="M14 4H20V10H14V4Z" fill="#1C53D6" fillOpacity="0.25"/>
                <path d="M4 14H10V20H4V14Z" fill="#1C53D6" fillOpacity="0.25"/>
                <path d="M14 14H20V20H14V14Z" fill="#1C53D6"/>
              </svg>
-          </IconWrapper>
+          </HeaderIcon>
           <SectionTitle>Trusted software partner</SectionTitle>
         </HeaderWrapper>
 
         {/* --- Grid Layout --- */}
-        <GridContainer>
+        <Grid>
           {partners.map((p) => (
             <Card key={p.id}>
-              {/* Optional Badge (Top Right) */}
+              {/* Badge Top Right */}
               {p.badge && <Badge>{p.badge}</Badge>}
-              
-              <ContentRow>
-                {/* Image on Left */}
-                <LogoWrapper>
-                  <StyledImg 
-                    src={p.imgSrc} 
-                    alt={p.title} 
-                    loading="lazy"
-                    $isRound={p.isRound}
-                    onError={(e) => {
-                      // Fallback ensures layout doesn't break if image is missing
-                      e.currentTarget.style.display = 'none';
-                    }}
-                  />
-                </LogoWrapper>
-                
-                {/* Text on Right */}
-                <TextWrapper>
+
+              <CardBody>
+                {/* The "Folded" Icon Container */}
+                <IconBox>
+                  <LogoImg src={p.imgSrc} alt={p.title} loading="lazy" />
+                </IconBox>
+
+                {/* Text Content */}
+                <TextContent>
                   <CardTitle>{p.title}</CardTitle>
                   <CardDesc>{p.desc}</CardDesc>
-                </TextWrapper>
-              </ContentRow>
+                </TextContent>
+              </CardBody>
             </Card>
           ))}
-        </GridContainer>
+        </Grid>
       </Container>
     </Section>
   );
@@ -191,10 +157,9 @@ export default function TrustedPartners() {
 // --- STYLED COMPONENTS ---
 
 const Section = styled.section`
-  padding: 100px 0;
-  background-color: #ffffff;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #121212;
+  padding: 80px 0;
+  background-color: #FAFAFA;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 `;
 
 const Container = styled.div`
@@ -203,133 +168,153 @@ const Container = styled.div`
   padding: 0 24px;
 `;
 
-// --- Header Styles ---
+// --- Header ---
 const HeaderWrapper = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-bottom: 60px;
+  margin-bottom: 70px;
 `;
 
-const IconWrapper = styled.div`
-  margin-bottom: 24px;
+const HeaderIcon = styled.div`
   width: 50px;
   height: 50px;
-  background-color: #F0F4FC;
+  background-color: #EEF4FF;
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-bottom: 20px;
 `;
 
 const SectionTitle = styled.h2`
-  font-size: 46px;
+  font-size: 44px;
+  color: #121212;
   font-weight: 500;
-  color: #1a1a1a;
   margin: 0;
-  text-align: center;
   letter-spacing: -1.2px;
-
-  @media (max-width: 768px) {
-    font-size: 32px;
-  }
 `;
 
-// --- Grid Styles ---
-const GridContainer = styled.div`
+// --- Grid System ---
+const Grid = styled.div`
   display: grid;
-  background-color: #E6E6E6; 
-  gap: 1px;
-  border: 1px solid #E6E6E6;
   grid-template-columns: repeat(3, 1fr);
-
-  @media (max-width: 1024px) {
+  /* Tighter gap as requested */
+  gap: 15px;
+  
+  @media (max-width: 1100px) {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  @media (max-width: 640px) {
+  @media (max-width: 650px) {
     grid-template-columns: 1fr;
   }
 `;
 
-// --- Card Styles ---
+// --- Card Component ---
 const Card = styled.div`
-  background-color: #ffffff;
-  padding: 40px 32px;
+  background-color: #FFFFFF;
+  border: 1px solid #EAEAEA;
+  border-radius: 6px;
+  padding: 35px;
   position: relative;
-  min-height: 180px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   
-  transition: all 0.2s ease;
+  /* Smooth Hover */
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   &:hover {
-    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
-    z-index: 10;
-    transform: translateY(-2px);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+    border-color: transparent;
+    z-index: 2;
   }
 `;
 
 const Badge = styled.div`
   position: absolute;
-  top: 24px;
-  right: 24px;
-  background-color: #EEF4FF;
+  top: 20px;
+  right: 20px;
+  background-color: #F0F5FF;
   color: #3B82F6;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  padding: 6px 12px;
+  padding: 5px 10px;
   border-radius: 4px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  line-height: 1;
 `;
 
-const ContentRow = styled.div`
+const CardBody = styled.div`
   display: flex;
-  flex-direction: row;
   align-items: flex-start;
   gap: 24px;
 `;
 
-const LogoWrapper = styled.div`
+// --- The Visual Core: Folded Box ---
+const IconBox = styled.div`
   flex-shrink: 0;
-  width: 50px; 
-  height: 50px;
+  /* Larger Box Size */
+  width: 110px;
+  height: 110px;
+  background-color: #F7F7FA;
+  
   display: flex;
-  align-items: center; 
+  align-items: center;
   justify-content: center;
+  position: relative;
+
+  /* The "Dog Ear" Cut via Clip Path */
+  /* Cutting 18px from the corner for a distinct fold */
+  clip-path: polygon(
+    0 0, 
+    100% 0, 
+    100% calc(100% - 18px), 
+    calc(100% - 18px) 100%, 
+    0 100%
+  );
+
+  /* The Fold Flap */
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 18px;
+    height: 18px;
+    background-color: #D8D8DF; /* Darker shadow color for the fold */
+    border-top-left-radius: 6px;
+  }
 `;
 
-const StyledImg = styled.img<{ $isRound?: boolean }>`
-  max-width: 100%;
-  max-height: 100%;
+const LogoImg = styled.img`
+  /* Logo fills 85% of the box now - significantly larger */
+  max-width: 85%;
+  max-height: 85%;
   width: auto;
   height: auto;
   object-fit: contain;
-  transform: ${props => props.$isRound ? 'scale(1.1)' : 'scale(1)'};
 `;
 
-const TextWrapper = styled.div`
+const TextContent = styled.div`
   display: flex;
   flex-direction: column;
-  padding-top: 2px;
+  /* Align text top with the top of the box */
+  padding-top: 4px; 
 `;
 
 const CardTitle = styled.h3`
   font-size: 18px;
   font-weight: 600;
-  color: #101010;
+  color: #121212;
   margin: 0 0 10px 0;
-  line-height: 1.2;
+  line-height: 1.3;
 `;
 
 const CardDesc = styled.p`
   font-size: 14px;
-  color: #686868;
-  margin: 0;
+  color: #646464;
   line-height: 1.6;
+  margin: 0;
   font-weight: 400;
-  max-width: 300px;
 `;
